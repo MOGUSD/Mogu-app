@@ -51,23 +51,30 @@
 <link rel="stylesheet" href="./home-canvas.css?v=1">
 </head>
 <body>
-<div class="festivo-intro" id="festivo-intro" role="status" aria-label="FESTIVO present — загрузка">
-  <div class="festivo-intro-brand"><div class="festivo-word">FESTIVO</div><div class="festivo-present">present</div></div>
-  <div class="festivo-loader" aria-hidden="true"><span></span></div>
+<div class="madoni-intro" id="festivo-intro" role="status" aria-label="MaDoni — загрузка">
+  <div class="mi-sky"><div class="mi-cloud cloud-a">☁️</div><div class="mi-cloud cloud-b">☁️</div><div class="mi-sun">☀️</div><span class="mi-star s1">⭐</span><span class="mi-star s2">✨</span><span class="mi-star s3">⭐</span></div>
+  <div class="mi-title">MaDoni</div>
+  <div class="mi-world"><div class="mi-castle">🏰</div><div class="mi-hill hill-back"></div><div class="mi-hill hill-front"></div>
+    <div class="mi-character"><img src="./assets/madina-home-character.webp" alt="Мадина"></div>
+    <div class="mi-bunny">🐰</div><div class="mi-kitty">🐱</div><div class="mi-butterfly b1">🦋</div><div class="mi-butterfly b2">🦋</div>
+    <div class="mi-flowers">🌼 🌷 🌸 🌻 🌼</div></div>
+  <div class="mi-loading"><div class="mi-track"><span></span></div><div class="mi-caption">Давай играть! ✨</div></div>
 </div>
 <style>
-.festivo-intro{position:fixed;inset:0;z-index:1000000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#050408;color:#fff;opacity:1;visibility:visible;transition:opacity .48s ease,visibility .48s ease;padding:env(safe-area-inset-top) 28px env(safe-area-inset-bottom)}
-.festivo-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
-.festivo-intro-brand{text-align:center;transform:translateY(-3vh);font-family:"Comfortaa","Trebuchet MS",ui-rounded,sans-serif;font-weight:900;letter-spacing:.075em}
-.festivo-word{font-size:clamp(38px,10vw,66px);line-height:1.12;color:#fff;text-shadow:0 0 5px #fff,0 0 13px #b88aff,0 0 28px #8a45ff,0 0 52px #7134dc}
-.festivo-present{margin-top:9px;font-size:clamp(17px,4.5vw,25px);font-weight:700;letter-spacing:.24em;text-transform:lowercase;color:#fff;text-shadow:0 0 7px #d9c2ff,0 0 20px #914cff,0 0 35px #7134dc}
-.festivo-loader{position:absolute;left:10%;right:10%;bottom:calc(12vh + env(safe-area-inset-bottom));height:9px;overflow:hidden;border:1px solid #b98cff;background:#21172f;border-radius:20px;box-shadow:0 0 12px #9b5cff,0 0 28px #7134dc99,0 0 48px #7134dc55}
-.festivo-loader span{display:block;width:100%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7540d8,#c6a1ff,#fff);transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px #a66cff,0 0 24px #8a45ff}.festivo-intro.is-loading .festivo-loader span{animation:festivo-loading 2s linear forwards}
-@keyframes festivo-loading{to{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){.festivo-intro,.festivo-loader span{transition:none;animation-duration:.3s}}
+.madoni-intro{position:fixed;inset:0;z-index:1000000;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:linear-gradient(180deg,#28aaff 0%,#8ce5ff 48%,#b7f78b 100%);padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);transition:opacity .55s,visibility .55s;font-family:Comfortaa,ui-rounded,sans-serif}
+.madoni-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.mi-sky{position:absolute;inset:0;pointer-events:none}.mi-cloud{position:absolute;font-size:clamp(50px,14vw,110px);filter:drop-shadow(0 6px 3px #2687b233);animation:mi-cloud 18s ease-in-out infinite alternate}.cloud-a{top:8%;left:-5%}.cloud-b{top:24%;right:-7%;animation-delay:-7s}.mi-sun{position:absolute;top:7%;right:8%;font-size:clamp(60px,16vw,115px);animation:mi-sun 5s ease-in-out infinite;filter:drop-shadow(0 5px 8px #ffab3388)}.mi-star{position:absolute;animation:mi-twinkle 2s ease-in-out infinite alternate}.s1{top:15%;left:12%;font-size:28px}.s2{top:34%;right:13%;font-size:32px;animation-delay:.6s}.s3{top:45%;left:8%;font-size:24px;animation-delay:1s}
+.mi-title{position:relative;z-index:3;margin-top:3vh;font-size:clamp(42px,12vw,76px);font-weight:900;letter-spacing:-2px;color:#ff46b9;text-shadow:0 4px 0 #a82283,0 7px 0 #fff,0 12px 18px #174eaa77;transform:rotate(-3deg);animation:mi-pop 1s cubic-bezier(.2,1.5,.5,1) both}
+.mi-world{position:absolute;inset:23% 0 13%;overflow:hidden}.mi-castle{position:absolute;right:3%;top:4%;font-size:clamp(85px,23vw,170px);filter:drop-shadow(0 9px 4px #3877b355);animation:mi-bob 4s ease-in-out infinite}
+.mi-hill{position:absolute;border-radius:50% 50% 0 0;width:140%;left:-20%}.hill-back{height:50%;bottom:0;background:#91e45a;transform:rotate(-4deg)}.hill-front{height:40%;bottom:-8%;background:linear-gradient(160deg,#48c95c,#1eaf77);transform:rotate(5deg)}
+.mi-character{position:absolute;z-index:4;left:50%;bottom:7%;transform:translateX(-50%);width:min(65vw,340px);height:75%;display:flex;align-items:flex-end;justify-content:center;animation:mi-bob 3.2s ease-in-out infinite}.mi-character img{max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 9px #245e5c55)}
+.mi-bunny,.mi-kitty{position:absolute;z-index:5;bottom:5%;font-size:clamp(40px,12vw,85px);animation:mi-bob 2.5s ease-in-out infinite}.mi-bunny{left:4%}.mi-kitty{right:5%;animation-delay:-1s}.mi-butterfly{position:absolute;z-index:6;font-size:30px;animation:mi-fly 7s ease-in-out infinite}.b1{left:18%;top:26%}.b2{right:24%;top:42%;animation-delay:-3s}.mi-flowers{position:absolute;z-index:6;bottom:0;width:100%;text-align:center;font-size:clamp(22px,7vw,45px);animation:mi-sway 3s ease-in-out infinite alternate}
+.mi-loading{position:absolute;z-index:10;bottom:calc(4vh + env(safe-area-inset-bottom));width:min(82%,430px);text-align:center}.mi-track{height:25px;border:4px solid white;border-radius:30px;background:#1672cb;box-shadow:0 5px 0 #1660a9,0 8px 15px #144e8777;overflow:hidden}.mi-track span{display:block;width:100%;height:100%;background:repeating-linear-gradient(45deg,#ffdf32 0 15px,#ffad18 15px 30px);transform:scaleX(0);transform-origin:left}.is-loading .mi-track span{animation:mi-load 2s linear forwards}.mi-caption{font-size:clamp(20px,6vw,30px);font-weight:900;color:#fff;text-shadow:0 3px 0 #1268ae;margin-top:12px}
+@keyframes mi-cloud{to{transform:translateX(30vw)}}@keyframes mi-sun{50%{transform:rotate(12deg) scale(1.06)}}@keyframes mi-twinkle{to{transform:scale(1.35) rotate(15deg);opacity:.6}}@keyframes mi-bob{50%{transform:translateY(-12px)}}@keyframes mi-fly{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(45px,-40px) rotate(15deg)}}@keyframes mi-sway{to{transform:rotate(3deg)}}@keyframes mi-pop{from{transform:scale(.3) rotate(-15deg);opacity:0}to{transform:rotate(-3deg);opacity:1}}@keyframes mi-load{to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.madoni-intro *{animation-duration:.1s!important}}
 </style>
 <script>
-(function(){var started=false;function startIntro(){if(started)return;started=true;var intro=document.getElementById("festivo-intro");if(!intro)return;intro.classList.add("is-loading");setTimeout(function(){if(typeof window.moguStartWelcome==="function")window.moguStartWelcome();setTimeout(function(){intro.classList.add("is-leaving");setTimeout(function(){intro.remove()},550)},30)},2000);setTimeout(function(){if(intro.isConnected){intro.classList.add("is-leaving");setTimeout(function(){if(intro.isConnected)intro.remove()},550)}},6000)}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",startIntro,{once:true})}else{startIntro()}})();
+(function(){var started=false;function startIntro(){if(started)return;started=true;var intro=document.getElementById("festivo-intro");if(!intro)return;intro.classList.add("is-loading");setTimeout(function(){if(typeof window.moguStartWelcome==="function")window.moguStartWelcome();setTimeout(function(){intro.classList.add("is-leaving");setTimeout(function(){intro.remove()},600)},30)},2000);setTimeout(function(){if(intro.isConnected){intro.classList.add("is-leaving");setTimeout(function(){if(intro.isConnected)intro.remove()},600)}},6500)}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",startIntro,{once:true})}else{startIntro()}})();
 </script>
 
 <div class="app-shell">
