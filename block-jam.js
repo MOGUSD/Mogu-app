@@ -12,7 +12,7 @@ function can(b,x){return x>=0&&x+b.len<=6&&!blocks.some(o=>o!==b&&o.row===b.row&
 function shift(b,delta){let step=Math.sign(delta),moved=0;for(let i=0;i<Math.abs(delta);i++){if(!can(b,b.x+step))break;b.x+=step;moved++}if(moved){moves++;selected=b.id;render();return true}return false}
 function exit(b,dir){if((dir==="left"&&b.x===0)||(dir==="right"&&b.x+b.len===6)){blocks=blocks.filter(x=>x!==b);moves++;render();if(!blocks.length)win();return true}return false}
 function win(){done=true;clearInterval(timer);persist();$("#bjmodal").innerHTML='<div class="bj-dialog"><div>🏆</div><h2>Уровень пройден!</h2><p>Все блоки освобождены за '+moves+' ходов.</p><button data-bjnext>Следующий уровень →</button><button data-bjback>К играм</button></div>'}
-function close(){clearInterval(timer);document.body.classList.remove("bj-playing");if(window.renderGames)window.renderGames()}
+function close(){clearInterval(timer);document.body.classList.remove("bj-playing");if(window.renderMadoniGames)window.renderMadoniGames()}
 function open(){document.body.classList.add("bj-playing");level=save().level||1;build(level);tick();if(typeof nav==="function")nav("home")}
 function undo(){if(!history.length)return;blocks=JSON.parse(history.pop());moves=Math.max(0,moves-1);render()}
 function hint(){let b=blocks.slice().sort((a,b)=>a.dir==="left"?a.x-b.x:b.x+b.len-a.x)[0];let e=$("#bjnote");if(e&&b)e.textContent="Подсказка: сначала попробуй освободить блок в ряду "+(b.row+1)+"."}
