@@ -4,21 +4,10 @@ const $=s=>document.querySelector(s),COLORS=["#ff4f91","#ff9d32","#ffd43b","#36c
 let level=1,coins=0,moves=0,seconds=0,blocks=[],history=[],timer=null,selected=null,drag=null,won=false;
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{level:1,coins:0}}catch(_){return {level:1,coins:0}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({level:level,coins:coins}))}catch(_){}}
-function rng(seed){let x=seed>>>0;return()=>{x=(x+0x6D2B79F5)|0;let t=x;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
-function shuffle(a,r){for(let i=a.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const LEVEL_DATA="04221,00230,10232,11023|00221,14032,01520,02431|02120,02030,04421,00420|11122,12022,00331,14422|01031,12222,13422,14422|00030,00031,12133,01430|13333,03121,02131,12423|11222,10132,15022,12122,02521|10323,02220,10132,02521,12222|00531,11233,15232,11423,04320|13033,12332,00430,15222,02220|00120,02521,10023,10022,12423|10322,03520,15423,01530,10323|11233,03421,01321,15332,10422|03131,00030,11232,15232,14233,10132|02530,14133,11333,03521,03230,00421|10122,03221,04220,15023,00521,02230|11032,11123,03220,14033,01331,00431|11323,01121,02231,14323,02431,03521|15232,12032,03521,10222,00131,01031|10232,03530,01420,02130,13233,03121|14332,15323,00530,03231,01130,15222,01221|03421,01331,12423,11423,02430,04321,11233|00330,00431,12033,02320,13222,02231,12132|15323,01320,11333,11232,03021,01121,00120|10033,12033,03030,10022,10023,00520,11132|03020,00330,01030,13333,02320,14033,03430|00331,12422,13232,14033,02520,14232,10333|00130,03331,00320,01230,13233,04021,14422,12222|12333,13232,03521,15232,11032,01330,02320,14423|11022,02331,02020,03220,11333,03521,01121,15223|01430,13323,02521,13132,00231,00230,04021,01331|10332,15223,13132,00521,14132,00321,00131,13223|15123,12332,14033,11122,14332,03131,00531,04521|03530,04421,01131,02130,04320,10322,12223,11423|13022,11322,01030,10122,00330,00120,14122,00130,10223|10022,13132,02421,03230,12132,14022,15423,01530,12423|15233,00020,10323,11222,12423,01331,03231,03131,11223|15033,11133,13323,10323,00021,02120,03530,01421,02331|01431,10033,01320,04521,03230,02430,01530,01120,10332|13422,10322,15133,12222,00121,02521,12023,02530,11233|03230,00431,02030,11423,03020,14032,14233,00321,12222|12132,15122,01430,04021,10132,13233,15023,02420,03221,01331|12333,00420,14023,03530,14032,02331,01120,10033,02021,00220|00530,03231,04421,10333,01520,01131,13333,03521,02031,01320|01430,04421,15322,01330,15032,00220,15123,13323,01320,13133|02330,10022,03520,03531,13232,00431,01331,11022,04421,00420|03421,12333,00220,02530,11123,03521,13422,00431,01321,15233|03131,01230,01020,14032,11323,11133,13133,00330,03021,12022|03121,00130,01331,01530,14323,12423,12132,01431,02220,04521".split("|");
 function cells(b,x,y){let a=[];for(let k=0;k<b.len;k++)a.push(b.axis==="h"?[x+k,y]:[x,y+k]);return a}
-function overlap(a,b){return cells(a,a.x,a.y).some(p=>cells(b,b.x,b.y).some(q=>p[0]===q[0]&&p[1]===q[1]))}
 function free(b,x,y){if(x<0||y<0||x+(b.axis==="h"?b.len:1)>N||y+(b.axis==="v"?b.len:1)>N)return false;return blocks.every(o=>o===b||!cells(b,x,y).some(p=>cells(o,o.x,o.y).some(q=>p[0]===q[0]&&p[1]===q[1])))}
-function build(n){
- const r=rng(0xC010B10C+n*7919),target=Math.min(4+Math.floor((n-1)/7),10),pool=[];
- for(let y=0;y<N;y++)for(let len of [2,3])for(let side of ["left","right"])pool.push({axis:"h",x:side==="left"?0:N-len,y,len,exit:side,line:y});
- for(let x=0;x<N;x++)for(let len of [2,3])for(let side of ["top","bottom"])pool.push({axis:"v",x,y:side==="top"?0:N-len,len,exit:side,line:x});
- shuffle(pool,r);blocks=[];
- for(const p of pool){if(blocks.length>=target)break;let b={...p,id:"p"+blocks.length,color:COLORS[(blocks.length+n*3)%COLORS.length]};if(blocks.every(o=>!overlap(b,o)))blocks.push(b)}
- let steps=12+Math.min(48,n*2),made=0,guard=0;
- while(made<steps&&guard<steps*45){guard++;let b=blocks[Math.floor(r()*blocks.length)],d=r()<.5?-1:1,x=b.x+(b.axis==="h"?d:0),y=b.y+(b.axis==="v"?d:0);if(free(b,x,y)){b.x=x;b.y=y;made++}}
- moves=0;seconds=0;history=[];selected=null;won=false;render();
-}
+function build(n){const raw=LEVEL_DATA[(n-1)%LEVEL_DATA.length].split(",");blocks=raw.map((v,i)=>({axis:v[0]==="0"?"h":"v",x:Number(v[1]),y:Number(v[2]),len:Number(v[3]),exit:["left","right","top","bottom"][Number(v[4])],id:"p"+i,color:COLORS[(i+n*3)%COLORS.length]}));moves=0;seconds=0;history=[];selected=null;won=false;render()}
 function edge(b){return b.axis==="h"?(b.exit==="left"?b.x===0:b.x+b.len===N):(b.exit==="top"?b.y===0:b.y+b.len===N)}
 function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 function render(){
