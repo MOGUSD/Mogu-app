@@ -26,7 +26,7 @@ function shift(b,delta){let dir=Math.sign(delta),m=0;for(let i=0;i<Math.abs(delt
 function win(){won=true;clearInterval(timer);let reward=10+Math.min(40,level);coins+=reward;save();let modal=$("#cbj-modal");if(modal)modal.innerHTML='<div class="cbj-overlay"><div class="cbj-dialog"><div class="cbj-celebrate">🎉 ✨ 🏆 ✨ 🎉</div><h2>УРОВЕНЬ ПРОЙДЕН!</h2><p>Ты освободил все блоки!</p><div class="cbj-reward">🪙 +'+reward+' монет</div><button data-cbj-next>СЛЕДУЮЩИЙ УРОВЕНЬ →</button><button class="secondary" data-cbj-back>К ИГРАМ</button></div></div>'}
 function remove(b){blocks=blocks.filter(x=>x.id!==b.id);moves++;selected=null;render();if(!blocks.length)win()}
 function open(){let s=load();level=s.level||1;coins=s.coins||0;document.body.classList.add("cbj-playing");build(level);clock()}
-function close(){clearInterval(timer);document.body.classList.remove("cbj-playing");if(window.renderMadoniGames)window.renderMadoniGames()}
+function close(){clearInterval(timer);document.body.classList.remove("cbj-playing");if(window.renderMadoniArcadeHub)window.renderMadoniArcadeHub()}
 function restart(){build(level);clock()}
 function next(){level++;save();build(level);clock()}
 function undo(){if(!history.length||won)return;let s=JSON.parse(history.pop());blocks=s.blocks;moves=s.moves;render()}
