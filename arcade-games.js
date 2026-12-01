@@ -20,7 +20,7 @@ function hub(){
  document.body.classList.remove("arcade-playing");
  cancelAnimationFrame(raf);current=null;
  const p=progress();
- document.getElementById("app-main").innerHTML='<section class="arcade-hub"><div class="arcade-welcome"><div class="arcade-mascot">🎮</div><div><h2>Большая игровая площадка!</h2><p>Выбирай аркаду, набирай очки и открывай новые уровни. Играй в своём темпе!</p></div></div><div class="arcade-grid">'+G.map(g=>'<button class="arcade-card arcade-'+g.tone+'" data-arcade-start="'+g.id+'"><span class="arcade-icon">'+g.icon+'</span><strong>'+g.title+'</strong><small>'+g.desc+'</small><span class="arcade-progress">'+(g.id==="2048"?"♾️ Без уровней":"⭐ Открыт уровень "+(p[g.id]||1)+" из 30")+'</span><span class="arcade-play">Играть →</span></button>').join("")+'</div></section>';
+ document.getElementById("app-main").innerHTML='<section class="arcade-hub"><div class="arcade-welcome"><div class="arcade-mascot">🎮</div><div><h2>Большая игровая площадка!</h2><p>Выбирай аркаду, набирай очки и открывай новые уровни. Играй в своём темпе!</p></div></div><div class="arcade-grid"><button class="arcade-card arcade-purple" data-bjstart><span class="arcade-icon">🧩</span><strong>Color Block Jam</strong><small>Передвигай цветные блоки к выходам своего цвета. Освободи игровое поле!</small><span class="arcade-progress">⭐ Новая головоломка</span><span class="arcade-play">Играть →</span></button>'+G.map(g=>'<button class="arcade-card arcade-'+g.tone+'" data-arcade-start="'+g.id+'"><span class="arcade-icon">'+g.icon+'</span><strong>'+g.title+'</strong><small>'+g.desc+'</small><span class="arcade-progress">'+(g.id==="2048"?"♾️ Без уровней":"⭐ Открыт уровень "+(p[g.id]||1)+" из 30")+'</span><span class="arcade-play">Играть →</span></button>').join("")+'</div></section>';
  if(typeof nav==="function")nav("home");
 }
 function shell(g,inner){
@@ -28,7 +28,8 @@ function shell(g,inner){
  document.getElementById("app-main").innerHTML='<section class="arcade-shell"><div class="arcade-top"><button class="soft-button" data-arcade-back>← Все игры</button><strong>'+g.icon+' '+g.title+'</strong><button class="arcade-restart" data-arcade-restart aria-label="Заново">↻</button></div>'+inner+'</section>';
  if(typeof nav==="function")nav("home");
 }
-function start(id,forcedLevel){
+window.renderMadoniArcadeHub=hub;
+ function start(id,forcedLevel){
  const g=G.find(x=>x.id===id);if(!g)return;
  cancelAnimationFrame(raf);last=0;current=id;
  if(id==="2048"){init2048();return}
