@@ -1,4 +1,4 @@
-const CACHE_NAME="mogu-browser-v71-color-block-jam";
+const CACHE_NAME="mogu-browser-v72-color-block-jam";
 const APP_SHELL=[
   "./","./index.html","./manifest.webmanifest?v=madoni-brand-v3-20261117",
   "./styles.css?v=madoni-talk-3d-v6",
@@ -7,7 +7,7 @@ const APP_SHELL=[
   "./mini-games.css?v=madoni-stability-v54",
   "./arcade-games.css?v=madoni-stability-v54",
   "./scene-editor.css?v=scene-editor-v1",
-  "./app.js?v=madoni-color-blocks-v3",
+  "./app.js?v=madoni-color-blocks-v4",
   "./block-jam.js?v=madoni-block-jam-v4",
   "./arcade-games.js?v=madoni-stability-v54",
   "./scene-editor.js?v=scene-editor-v4",
